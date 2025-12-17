@@ -1,0 +1,9 @@
+@layer base {
+  :root[data-theme='red'] {
+    --primary: #CC0033;
+  }
+
+  .dark[data-theme='red'] {
+    --primary-foreground: #FFE5E5;
+  }
+}

@@ -1,0 +1,90 @@
+<div class="flex-col rounded-lg bg-background px-8 py-8">
+  <div class="mb-4 flex items-center justify-between">
+    <div class="flex-col items-center">
+      <h3 class="text-md font-bold text-foreground">{{ isEditMode ? 'Edit' : 'New' }} Sale</h3>
+      <span class="text-xs text-muted-foreground">Form</span>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Customer Selection -->
+      <div class="mb-6">
+        <label for="customerId" class="block text-sm font-medium text-gray-700 mb-2">
+          Customer *
+        </label>
+        <div class="w-48">
+          <select 
+            id="customerId" 
+            formControlName="customerId" 
+            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            <option value="">Select a customer</option>
+            <option *ngFor="let customer of customers" [value]="customer.id">
+              {{ customer.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sale Items -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-medium">Sale Items</h4>
+          <button type="button" (click)="addSaleItem()" class="bg-muted text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">Add Item</button>
+        </div>
+
+        <div formArrayName="saleItems" class="space-y-4">
+          <div 
+            *ngFor="let item of saleItems.controls; let i = index" 
+            [formGroupName]="i" 
+            class="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border border-gray-200 rounded-lg">
+            
+            <!-- Product Selection -->
+            <div>
+              <label class="text-xs font-medium">Product *</label>
+              <select formControlName="productId" class="w-full">
+                <option value="">Select product</option>
+                <option *ngFor="let product of products" [value]="product.id">{{ product.name }}</option>
+              </select>
+            </div>
+
+            <!-- Quantity -->
+            <div>
+              <label class="text-xs font-medium">Quantity *</label>
+              <input type="number" min="1" formControlName="quantity" />
+            </div>
+
+            <!-- Unit Price -->
+            <div>
+              <label class="text-xs font-medium">Unit Price *</label>
+              <input type="number" min="0" step="0.01" formControlName="unitPrice" />
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-end">
+              <button type="button" (click)="removeSaleItem(i)" [disabled]="saleItems.length === 1" class="bg-red-600 text-white rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Amount -->
+      <div class="my-4 rounded-md bg-muted p-4 text-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold">Total Amount</span>
+          <span class="font-bold text-primary">{{ calculateTotal() | currency: 'TND':'symbol' }}</span>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="bg-primary hover:bg-primary/90 transition-colors text-primary-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+          {{ isEditMode ? 'Update' : 'Save' }}
+        </button>
+        <a (click)="onCancel()" class="bg-muted cursor-pointer text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

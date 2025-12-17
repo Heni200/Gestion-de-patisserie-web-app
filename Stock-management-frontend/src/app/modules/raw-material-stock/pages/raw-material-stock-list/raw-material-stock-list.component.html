@@ -1,0 +1,56 @@
+<div class="flex-col rounded-lg bg-background px-8 py-8">
+  <div class="mb-4 flex items-center justify-between">
+    <div class="flex-col items-center">
+      <h3 class="text-md font-bold text-foreground">Raw Material Stock</h3>
+      <span class="text-xs text-muted-foreground">List</span>
+    </div>
+  </div>
+
+  <!-- Search Filter -->
+  <app-search-filter
+    placeholder="Search raw materials..."
+    (searchChange)="onSearchChange($event)">
+  </app-search-filter>
+
+  <div class="relative overflow-x-auto">
+    <table class="w-full table-auto">
+      <thead class="text-xs uppercase text-muted-foreground">
+        <tr>
+          <th class="py-3 text-left">Material</th>
+          <th class="py-3 text-left">Quantity</th>
+          <th class="py-3 text-left">Minimum</th>
+          <th class="py-3 text-left">Unit</th>
+          <th class="py-3 text-left">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of stocks" class="border-b border-dashed border-border hover:bg-card">
+          <td class="py-3">{{ s.rawMaterialName }}</td>
+          <td class="py-3">{{ s.quantity | number: '1.2-2' }}</td>
+          <td class="py-3">{{ s.minimumQuantity | number: '1.2-2' }}</td>
+          <td class="py-3">{{ s.unit }}</td>
+          <td class="py-3">
+            <span class="rounded-full px-2 py-1 text-xs" [ngClass]="s.quantity <= s.minimumQuantity ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'">
+              {{ s.quantity <= s.minimumQuantity ? 'Low Stock' : 'In Stock' }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="!loading && stocks.length === 0">
+          <td class="py-4 text-center text-sm" colspan="5">No stock data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <app-pagination
+    [currentPage]="currentPage"
+    [pageSize]="pageSize"
+    [totalElements]="totalElements"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+</div>
+
+

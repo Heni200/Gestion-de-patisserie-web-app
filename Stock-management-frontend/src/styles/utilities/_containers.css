@@ -1,0 +1,19 @@
+@utility container {
+  padding-inline: 1rem;
+
+  @media (min-width: theme(--breakpoint-sm)) {
+    padding-inline: 2rem;
+  }
+
+  @media (min-width: theme(--breakpoint-lg)) {
+    padding-inline: 4rem;
+  }
+
+  @media (min-width: theme(--breakpoint-xl)) {
+    padding-inline: 5rem;
+  }
+
+  @media (min-width: theme(--breakpoint-2xl)) {
+    padding-inline: 6rem;
+  }
+}

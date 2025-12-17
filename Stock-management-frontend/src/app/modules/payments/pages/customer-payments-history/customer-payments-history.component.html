@@ -1,0 +1,53 @@
+<div class="flex-col rounded-lg bg-background px-8 py-8">
+  <div class="mb-4 flex items-center justify-between">
+    <div class="flex-col items-center">
+      <h3 class="text-md font-bold text-foreground">Customer Payments History</h3>
+      <span class="text-xs text-muted-foreground">List</span>
+    </div>
+  </div>
+
+  <!-- Search Filter -->
+  <app-search-filter
+    placeholder="Search payments..."
+    (searchChange)="onSearchChange($event)">
+  </app-search-filter>
+
+  <div class="relative overflow-x-auto">
+    <table class="w-full table-auto">
+      <thead class="text-xs uppercase text-muted-foreground">
+        <tr>
+          <th class="py-3 text-left">Date</th>
+          <th class="py-3 text-left">Customer</th>
+          <th class="py-3 text-left">Amount</th>
+          <th class="py-3 text-left">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of payments" class="border-b border-dashed border-border hover:bg-card">
+          <td class="py-3">{{ payment.paymentDate | date:'short' }}</td>
+          <td class="py-3">{{ payment.customerName }}</td>
+          <td class="py-3">
+            <span class="font-semibold text-green-600">
+              {{ payment.amount | currency: 'TND':'symbol' }}
+            </span>
+          </td>
+          <td class="py-3">{{ payment.notes || '-' }}</td>
+        </tr>
+        <tr *ngIf="!loading && payments.length === 0">
+          <td class="py-4 text-center text-sm" colspan="4">No payments</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <app-pagination
+    [currentPage]="currentPage"
+    [pageSize]="pageSize"
+    [totalElements]="totalElements"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+</div>
+

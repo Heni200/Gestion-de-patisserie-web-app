@@ -1,0 +1,55 @@
+<div class="mb-4">
+  <h3 class="text-foreground font-semibold">{{ isEditMode ? 'Edit Purchase' : 'New Purchase' }}</h3>
+</div>
+
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+    <div class="w-33">
+      <label class="text-xs font-medium">Supplier</label>
+      <select class="w-full" formControlName="supplierId">
+        <option [ngValue]="null" disabled selected>-- Select --</option>
+        <option *ngFor="let s of suppliers" [ngValue]="s.id">{{ s.name }}</option>
+      </select>
+    </div>
+
+    <div class="space-y-4">
+      <h4 class="text-xs font-medium">Purchase Items</h4>
+      
+      <div formArrayName="purchaseItems" class="space-y-3">
+        <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="grid grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="text-xs font-medium">Raw Material</label>
+            <select formControlName="rawMaterialId">
+              <option [ngValue]="null" disabled selected>-- Select --</option>
+              <option *ngFor="let m of materials" [ngValue]="m.id">{{ m.name }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-medium">Quantity</label>
+            <input type="number" min="0.01" step="0.01" formControlName="quantity" />
+          </div>
+          <div>
+            <label class="text-xs font-medium">Unit Price</label>
+            <input type="number" min="0.01" step="0.01" formControlName="unitPrice" />
+          </div>
+          <div>
+            <button type="button" (click)="removeItem(i)" class="bg-red-600 text-white rounded-md px-3 py-1.5 text-xs font-semibold">Remove</button>
+          </div>
+        </div>
+      </div>
+      
+      <button type="button" (click)="addItem()" class="bg-muted text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">Add Item</button>
+    </div>
+
+    <div class="flex gap-2 pt-2">
+      <button type="submit" class="bg-primary text-primary-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        Save
+      </button>
+      <a routerLink="/purchases/list" class="bg-muted text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+
+

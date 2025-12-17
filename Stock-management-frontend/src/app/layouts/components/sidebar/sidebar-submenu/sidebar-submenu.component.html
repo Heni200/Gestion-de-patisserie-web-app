@@ -1,0 +1,54 @@
+<div
+  [ngClass]="{ hidden: !menuService.showSideBar, 'max-h-screen': submenu.expanded }"
+  class="max-h-0 overflow-hidden pt-2 transition-all duration-500 ltr:pl-5 rtl:pr-5">
+  <ul
+    class="border-border text-muted-foreground flex flex-col gap-1 border-dashed ltr:border-l ltr:pl-3 rtl:border-r rtl:pr-3">
+    @for (sub of submenu.children; track $index) {
+      <li>
+        <div (click)="toggleMenu(sub)" class="text-muted-foreground hover:text-primary relative flex">
+          <!-- Condition -->
+          <ng-container
+            [ngTemplateOutletContext]="{ sub: sub }"
+            [ngTemplateOutlet]="sub.children ? childMenu : parentMenu">
+          </ng-container>
+
+          <!-- Parent Menu -->
+          <ng-template #parentMenu let-sub="sub">
+            <a
+              [routerLinkActiveOptions]="{ exact: true }"
+              [routerLink]="sub.route"
+              class="hover:bg-card inline-block w-full rounded-lg px-3 py-1.5 text-xs"
+              routerLinkActive="text-primary">
+              {{ sub.label }}
+            </a>
+            @if (menuService.isActive(sub.route)) {
+              <span
+                class="size-2 bg-primary absolute flex translate-y-4 items-center rounded-full ltr:-translate-x-[14px] rtl:translate-x-[14px]">
+          </span>
+            }
+          </ng-template>
+
+          <!-- Child Menu -->
+          <ng-template #childMenu let-sub="sub">
+            <a class="inline-block w-full cursor-pointer px-4 py-2.5 text-sm">
+              {{ sub.label }}
+            </a>
+            <button
+              [ngClass]="{ hidden: !menuService.showSideBar }"
+              class="text-foreground/50 flex cursor-pointer items-center justify-end px-2 transition-all duration-500">
+              @if (!sub.expanded) {
+                <svg-icon src="assets/icons/heroicons/outline/plus.svg" svgClass="h-5 w-5"></svg-icon>
+              } @else {
+                <svg-icon src="assets/icons/heroicons/outline/minus.svg" svgClass="h-5 w-5"></svg-icon>
+              }
+            </button>
+          </ng-template>
+        </div>
+        <!-- Submenu items -->
+        @if (sub.children?.length) {
+          <app-sidebar-submenu [submenu]="sub"></app-sidebar-submenu>
+        }
+      </li>
+    }
+  </ul>
+</div>

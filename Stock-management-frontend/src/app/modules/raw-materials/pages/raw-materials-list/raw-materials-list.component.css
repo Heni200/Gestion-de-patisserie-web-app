@@ -1,0 +1,7 @@
+.actions button, .actions a {
+	transition: opacity .15s ease-in-out;
+}
+.actions button:hover, .actions a:hover {
+	opacity: .9;
+}
+

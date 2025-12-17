@@ -1,0 +1,37 @@
+<div class="mb-4">
+  <h3 class="text-foreground font-semibold">{{ id ? 'Edit' : 'New' }} raw material</h3>
+</div>
+
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+    <div>
+      <label class="text-xs font-medium">Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+    <div>
+      <label class="text-xs font-medium">Description</label>
+      <textarea rows="3" formControlName="description"></textarea>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="text-xs font-medium">Unit Price</label>
+        <input type="number" step="0.01" formControlName="unitPrice" />
+      </div>
+      <div>
+        <label class="text-xs font-medium">Unit</label>
+        <input type="text" formControlName="unit" />
+      </div>
+    </div>
+
+    <div class="flex gap-2 pt-2">
+      <button type="submit" class="bg-primary text-primary-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        Save
+      </button>
+      <a routerLink="/raw-materials/list" class="bg-muted text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+
+

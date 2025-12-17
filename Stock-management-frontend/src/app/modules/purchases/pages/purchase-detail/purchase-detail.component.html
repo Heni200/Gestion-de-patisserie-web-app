@@ -1,0 +1,45 @@
+<div class="flex-col rounded-lg bg-background px-8 py-8" *ngIf="purchase as p">
+  <div class="mb-4 flex items-center justify-between">
+    <div class="flex-col items-center">
+      <h3 class="text-md font-bold text-foreground">Purchase #{{ p.purchaseNumber }}</h3>
+      <span class="text-xs text-muted-foreground">Details</span>
+    </div>
+    <a routerLink="/purchases/list" class="flex-none rounded-md border border-border px-4 py-2.5 text-xs font-semibold hover:bg-muted">Back</a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-6">
+    <div>
+      <div class="text-xs text-muted-foreground">Supplier</div>
+      <div class="text-sm text-foreground">{{ p.supplierName }}</div>
+    </div>
+    <div>
+      <div class="text-xs text-muted-foreground">Total</div>
+      <div class="text-sm text-foreground font-semibold">{{ p.totalAmount | number:'1.2-2' }} DH</div>
+    </div>
+  </div>
+
+  <div class="mt-6 relative overflow-x-auto">
+    <h3 class="text-md font-semibold mb-3">Articles Achetés</h3>
+    <table class="w-full table-auto">
+      <thead class="text-xs uppercase text-muted-foreground">
+        <tr>
+          <th class="py-3 text-left">Raw Material</th>
+          <th class="py-3 text-left">Quantity</th>
+          <th class="py-3 text-left">Unit Price</th>
+          <th class="py-3 text-left">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of p.purchaseItems" class="border-b border-dashed border-border">
+          <td class="py-3">{{ i.rawMaterialName }}</td>
+          <td class="py-3">{{ i.quantity | number:'1.2-2' }}</td>
+          <td class="py-3">{{ i.unitPrice | number:'1.2-2' }} DH</td>
+          <td class="py-3">{{ (i.quantity * i.unitPrice) | number:'1.2-2' }} DH</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+

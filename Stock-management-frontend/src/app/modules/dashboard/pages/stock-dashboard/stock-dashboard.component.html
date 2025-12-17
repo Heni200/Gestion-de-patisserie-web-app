@@ -1,0 +1,124 @@
+<div class="p-6">
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">Stock Management Dashboard</h1>
+    <p class="text-gray-600">Welcome to your stock management system</p>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Products Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-blue-100 rounded-lg">
+          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <h3 class="text-lg font-semibold text-gray-900">Products</h3>
+          <p class="text-sm text-gray-600">Manage your products</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <a routerLink="/products" class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Products →</a>
+      </div>
+    </div>
+
+    <!-- Sales Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-green-100 rounded-lg">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <h3 class="text-lg font-semibold text-gray-900">Sales</h3>
+          <p class="text-sm text-gray-600">Track your sales</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <a routerLink="/sales/list" class="text-green-600 hover:text-green-800 text-sm font-medium">View Sales →</a>
+      </div>
+    </div>
+
+    <!-- Stock Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-yellow-100 rounded-lg">
+          <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <h3 class="text-lg font-semibold text-gray-900">Product Stock</h3>
+          <p class="text-sm text-gray-600">Monitor inventory</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <a routerLink="/product-stock" class="text-yellow-600 hover:text-yellow-800 text-sm font-medium">View Stock →</a>
+      </div>
+    </div>
+
+    <!-- Production Card -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-purple-100 rounded-lg">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <h3 class="text-lg font-semibold text-gray-900">Production</h3>
+          <p class="text-sm text-gray-600">Manage production</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <a routerLink="/production" class="text-purple-600 hover:text-purple-800 text-sm font-medium">View Production →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a routerLink="/sales/new" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+        <div class="p-2 bg-blue-100 rounded-lg mr-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-medium text-gray-900">New Sale</h3>
+          <p class="text-sm text-gray-600">Create a new sale</p>
+        </div>
+      </a>
+
+      <a routerLink="/production/new" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+        <div class="p-2 bg-green-100 rounded-lg mr-3">
+          <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-medium text-gray-900">New Production</h3>
+          <p class="text-sm text-gray-600">Record production</p>
+        </div>
+      </a>
+
+      <a routerLink="/purchases/new" class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+        <div class="p-2 bg-yellow-100 rounded-lg mr-3">
+          <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-medium text-gray-900">New Purchase</h3>
+          <p class="text-sm text-gray-600">Record purchase</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

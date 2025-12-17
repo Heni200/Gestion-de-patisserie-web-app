@@ -1,0 +1,14 @@
+<div [class]="getClasses()" role="alert">
+  <div class="flex items-center justify-between w-full">
+    <div class="flex items-center">
+      <span class="text-lg font-semibold mr-2">{{ getIcon() }}</span>
+      <span class="text-sm font-medium">{{ toast.message }}</span>
+    </div>
+    <button 
+      type="button" 
+      class="ml-2 text-sm font-medium opacity-70 hover:opacity-100"
+      (click)="remove()">
+      ✕
+    </button>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+@layer base {
+  :root[data-theme='yellow'] {
+    --primary: #FACC15;
+  }
+
+  .dark[data-theme='yellow'] {
+    --background: #0C0A09;
+    --foreground: #FAFAF9;
+    --card: #141110;
+    --card-foreground: #FAFAF9;
+    --primary: #FACC15;
+    --primary-foreground: #422006;
+    --muted: #292524;
+    --muted-foreground: #A8A29E;
+    --border: #292524;
+  }
+}

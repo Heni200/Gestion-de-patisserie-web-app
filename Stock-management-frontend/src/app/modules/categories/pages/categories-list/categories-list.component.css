@@ -1,0 +1,16 @@
+.actions button, .actions a {
+	transition: opacity .15s ease-in-out;
+}
+.actions button:hover, .actions a:hover {
+	opacity: .9;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.table th, .table td {
+	padding: 0.75rem;
+	border-bottom: 1px solid #e5e7eb;
+}
+

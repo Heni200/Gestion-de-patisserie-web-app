@@ -1,0 +1,11 @@
+@layer base {
+  .dark {
+    --background: #0A0A0A;
+    --foreground: #F2F2F2;
+    --card: #121212;
+    --card-foreground: #262626;
+    --muted: #262626;
+    --muted-foreground: #A3A3A3;
+    --border: #262626;
+  }
+}

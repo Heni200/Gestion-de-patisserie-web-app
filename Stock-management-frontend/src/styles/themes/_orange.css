@@ -1,0 +1,16 @@
+@layer base {
+  :root[data-theme='orange'] {
+    --primary: #EA580C;
+  }
+
+  .dark[data-theme='orange'] {
+    --background: #0C0A09;
+    --foreground: #FAFAF9;
+    --card: #141110;
+    --card-foreground: #FAFAF9;
+    --primary-foreground: #FAFAF9;
+    --muted: #292524;
+    --muted-foreground: #A8A29E;
+    --border: #292524;
+  }
+}

@@ -1,0 +1,10 @@
+@layer base {
+  :root[data-theme='green'] {
+    --primary: #22C55E;
+  }
+
+  .dark[data-theme='green'] {
+    --primary: #22C55E;
+    --primary-foreground: #052E16;
+  }
+}

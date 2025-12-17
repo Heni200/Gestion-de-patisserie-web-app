@@ -1,0 +1,26 @@
+<div class="flex h-screen w-full overflow-hidden">
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <div class="flex grow flex-col content-start overflow-hidden bg-background">
+    <!-- Header -->
+    <app-navbar></app-navbar>
+    <!-- main content -->
+    <div
+      class="scrollbar-thumb-rounded scrollbar-track-rounded grow overflow-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted"
+      id="main-content">
+      <div class="h-full px-4 py-4 sm:px-8">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <app-footer></app-footer>
+
+    <!-- Bottom bar -->
+    <!--     <app-bottom-navbar></app-bottom-navbar>-->
+  </div>
+
+  <!-- Toast notifications -->
+  <app-toast-container></app-toast-container>
+</div>

@@ -1,0 +1,5 @@
+.actions button:hover,
+.actions a:hover {
+  transform: translateY(-1px);
+  transition: transform 0.2s ease-in-out;
+}

@@ -1,0 +1,105 @@
+<!-- login form -->
+<form (ngSubmit)="onSubmit()" [formGroup]="form" class="my-10 space-y-6">
+  <div class="text-center">
+    <h2 class="text-foreground mb-1 text-3xl font-semibold">Hello Again <span class="text-primary">!</span></h2>
+    <p class="text-muted-foreground text-sm">Enter your credential to access your account.</p>
+  </div>
+
+  <!-- Google login removed by client request -->
+
+  <div
+    class="before:border-muted after:border-muted my-4 flex items-center before:mt-0.5 before:flex-1 before:border-t after:mt-0.5 after:flex-1 after:border-t">
+    <p class="text-muted-foreground mx-4 mb-0 text-center text-sm">or</p>
+  </div>
+
+  <div class="space-y-3 text-left">
+    <div class="form__group">
+      <div class="relative">
+        <input
+          [ngClass]="{ 'is__invalid-input': submitted && f['email'].errors }"
+          class="peer block"
+          formControlName="email"
+          id="email"
+          placeholder=" "
+          type="text" />
+        <label
+          [ngClass]="{ 'peer-focus:text-destructive!': submitted && f['email'].errors }"
+          class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+          for="email">
+          Email address
+        </label>
+      </div>
+      @if (submitted && f['email'].errors) {
+        <div class="is__invalid-error">
+          @if (f['email'].errors['required']) {
+            Required field
+          }
+          @if (f['email'].errors['email']) {
+            Email must be an email address valid
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form__group">
+      <div class="relative">
+        <input
+          [ngClass]="{ 'is__invalid-input': submitted && f['password'].errors }"
+          [type]="passwordTextType ? 'text' : 'password'"
+          class="peer block"
+          formControlName="password"
+          id="password"
+          placeholder=" " />
+        <label
+          [ngClass]="{ 'peer-focus:text-destructive!': submitted && f['password'].errors }"
+          class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+          for="password">
+          Password
+        </label>
+        <span
+          (click)="togglePasswordTextType()"
+          class="text-muted-foreground absolute top-2 cursor-pointer ltr:right-3 rtl:left-3">
+          <svg-icon
+            [src]="
+              !passwordTextType
+                ? 'assets/icons/heroicons/outline/eye-off.svg'
+                : 'assets/icons/heroicons/outline/eye.svg'
+            "
+            [svgClass]="'h-5 w-5'">
+          </svg-icon>
+        </span>
+      </div>
+      @if (submitted && f['password'].errors) {
+        <div class="is__invalid-error">
+          @if (f['password'].errors['required']) {
+            Required field
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-2 flex items-center justify-between space-x-3">
+    <div class="flex items-center">
+      <input id="remember-me" name="remember-me" type="checkbox" />
+      <label class="text-muted-foreground ml-2 block text-sm" for="remember-me"> Remember me </label>
+    </div>
+
+    <app-button type="button" impact="none" routerLink="/auth/forgot-password" shape="rounded" size="small" tone="primary">
+      Forgot your password?
+    </app-button>
+  </div>
+
+  <!-- Submit Button -->
+  <div>
+    <app-button full impact="bold" shape="rounded" size="medium" tone="primary" (click)="onSubmit()">Sign in</app-button>
+  </div>
+
+  <!-- Sign-up -->
+  <div class="text-muted-foreground flex items-center text-sm">
+    Not a Member yet?
+    <app-button type="button" impact="none" routerLink="/auth/sign-up" shape="rounded" size="small" tone="primary">
+      Sign up
+    </app-button>
+  </div>
+</form>

@@ -1,0 +1,34 @@
+<div class="search-filter-container">
+  <div class="search-input-group">
+    <div class="search-input-wrapper">
+      <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input 
+        type="text" 
+        [formControl]="searchControl"
+        [placeholder]="placeholder"
+        class="search-input">
+      <button 
+        *ngIf="searchControl.value" 
+        (click)="clearSearch()" 
+        class="clear-button"
+        type="button">
+        <svg class="clear-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <select 
+      *ngIf="showCategoryFilter && categories.length > 0" 
+      class="category-filter"
+      [value]="selectedCategoryId || ''"
+      (change)="onCategoryChange($event)">
+      <option value="">All Categories</option>
+      <option *ngFor="let category of categories" [value]="category.id || ''">
+        {{ category.name }}
+      </option>
+    </select>
+  </div>
+</div>

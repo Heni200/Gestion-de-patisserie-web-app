@@ -1,0 +1,75 @@
+<div class="mb-4">
+  <h3 class="text-foreground font-semibold">{{ isEditMode ? 'Edit' : 'New' }} production entry</h3>
+</div>
+
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+    <div>
+      <label class="text-xs font-medium">Product</label>
+      <select formControlName="productId">
+        <option [ngValue]="null" disabled selected>-- Select --</option>
+        <option *ngFor="let p of products" [ngValue]="p.id">{{ p.name }}</option>
+      </select>
+    </div>
+    <div>
+      <label class="text-xs font-medium">Quantity</label>
+      <input type="number" formControlName="quantity" />
+    </div>
+    <div>
+      <label class="text-xs font-medium">Production date (optional)</label>
+      <input type="datetime-local" formControlName="productionDate" />
+    </div>
+
+    <!-- Raw Materials Used Section -->
+    <div class="border-t pt-4">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="text-sm font-medium text-foreground">Raw Materials Used</h4>
+        <button type="button" (click)="addRawMaterial()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-md px-3 py-1.5 text-xs font-semibold transition-colors">
+          Add Material
+        </button>
+      </div>
+
+      <div formArrayName="rawMaterialsUsed" class="space-y-3">
+        <div *ngFor="let material of rawMaterialsUsedArray.controls; let i = index" [formGroupName]="i"
+             class="bg-white p-3 rounded-md border">
+          <div class="grid grid-cols-12 gap-3 items-end">
+            <div class="col-span-7">
+              <label class="text-xs font-medium">Raw Material</label>
+              <select formControlName="rawMaterialId" class="w-full">
+                <option [ngValue]="null" disabled>-- Select --</option>
+                <option *ngFor="let rm of rawMaterials" [ngValue]="rm.id">
+                  {{ rm.name }} ({{ rm.unit }})
+                </option>
+              </select>
+            </div>
+            <div class="col-span-3">
+              <label class="text-xs font-medium">Quantity Used</label>
+              <input type="number" step="0.01" formControlName="quantityUsed" class="w-full" />
+            </div>
+            <div class="col-span-2">
+              <button type="button" (click)="removeRawMaterial(i)"
+                      class="bg-red-600 hover:bg-red-700 text-white rounded-md px-3 py-1.5 text-xs font-semibold transition-colors w-full">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="rawMaterialsUsedArray.length === 0" class="text-center text-gray-500 py-4">
+          No raw materials added yet. Click "Add Material" to specify materials used.
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-2 pt-2">
+      <button type="submit" class="bg-primary text-primary-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        {{ isEditMode ? 'Update' : 'Save' }}
+      </button>
+      <a routerLink="/production/list" class="bg-muted text-muted-foreground hover:text-foreground rounded-md px-4 py-2.5 text-xs font-semibold">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+
+

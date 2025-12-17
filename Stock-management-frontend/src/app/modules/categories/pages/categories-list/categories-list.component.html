@@ -1,0 +1,57 @@
+<div class="flex-col rounded-lg bg-background px-8 py-8">
+  <div class="mb-4 flex items-center justify-between">
+    <div class="flex-col items-center">
+      <h3 class="text-md font-bold text-foreground">Categories</h3>
+      <span class="text-xs text-muted-foreground">List</span>
+    </div>
+    <a routerLink="/categories/new" class="flex-none rounded-md bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90">
+      New
+    </a>
+  </div>
+
+  <!-- Search Filter -->
+  <app-search-filter
+    placeholder="Search categories by name or description..."
+    [showCategoryFilter]="false"
+    (searchChange)="onSearchChange($event)">
+  </app-search-filter>
+
+  <div class="relative overflow-x-auto">
+    <table class="w-full table-auto">
+      <thead class="text-xs uppercase text-muted-foreground">
+        <tr>
+          <th class="py-3 text-left">Name</th>
+          <th class="py-3 text-left">Description</th>
+          <th class="py-3 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories" class="border-b border-dashed border-border hover:bg-card">
+          <td class="py-3">{{ c.name }}</td>
+          <td class="py-3">{{ c.description }}</td>
+          <td class="py-3">
+            <div class="actions space-x-2">
+              <a [routerLink]="['/categories', c.id, 'edit']" class="rounded-md bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white">Edit</a>
+              <button (click)="onDelete(c.id)" class="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="!loading && categories.length === 0">
+          <td class="py-4 text-center text-sm" colspan="3">No categories</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <app-pagination
+    [currentPage]="currentPage"
+    [pageSize]="pageSize"
+    [totalElements]="totalElements"
+    [totalPages]="totalPages"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+</div>
+
+

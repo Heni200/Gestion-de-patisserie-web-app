@@ -1,0 +1,96 @@
+<form class="my-10 space-y-6" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="text-center">
+    <h2 class="text-foreground mb-1 text-3xl font-semibold">Sign Up <span class="text-primary">!</span></h2>
+    <p class="text-muted-foreground text-sm">Let's get started with your 30 day free trial</p>
+  </div>
+
+  <div>
+    <app-button type="button" full impact="bold" shape="rounded" size="medium" tone="light" (click)="$event.preventDefault()">
+      <svg-icon [svgClass]="'h-6 w-6 mr-2'" src="assets/icons/google-logo.svg"></svg-icon>
+      Sign Up with Google
+    </app-button>
+  </div>
+
+  <div
+    class="before:border-muted after:border-muted my-4 flex items-center before:mt-0.5 before:flex-1 before:border-t after:mt-0.5 after:flex-1 after:border-t">
+    <p class="text-muted-foreground mx-4 mb-0 text-center text-sm">or</p>
+  </div>
+
+  <div class="space-y-3 text-left">
+    <div class="relative">
+      <input class="peer block" id="firstname" placeholder=" " type="text" formControlName="firstname" />
+      <label
+        class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+        for="firstname">
+        First name
+      </label>
+    </div>
+    <div class="relative">
+      <input class="peer block" id="lastname" placeholder=" " type="text" formControlName="lastname" />
+      <label
+        class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+        for="lastname">
+        Last name
+      </label>
+    </div>
+    <div class="relative">
+      <input class="peer block" id="email" placeholder=" " type="text" formControlName="email" />
+      <label
+        class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+        for="email">
+        Email address
+      </label>
+    </div>
+    <div class="relative">
+      <input class="peer block" id="password" placeholder=" " type="password" formControlName="password" />
+      <label
+        class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2 ltr:left-1 rtl:right-1"
+        for="password">
+        Password
+      </label>
+      <span class="text-muted-foreground absolute top-2 cursor-pointer ltr:right-3 rtl:left-3">
+        <svg-icon [svgClass]="'h-5 w-5'" src="assets/icons/heroicons/outline/eye-off.svg"> </svg-icon>
+        <svg-icon [svgClass]="'h-5 w-5 hidden'" src="assets/icons/heroicons/outline/eye.svg"> </svg-icon>
+      </span>
+    </div>
+    <!-- Password Meeter -->
+    <div class="grid grid-cols-4 gap-2">
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+      <div class="rounded-xs bg-muted h-1"></div>
+    </div>
+    <span class="text-muted-foreground text-xs">
+      Use 8 or more characters with a mix of letters, numbers & symbols.
+    </span>
+    <div class="relative">
+      <input class="peer block" id="confirm-password" placeholder=" " type="password" formControlName="confirmPassword" />
+      <label
+        class="bg-background text-muted-foreground peer-focus:text-primary absolute top-2 left-1 z-10 origin-[0] -translate-y-4 scale-95 transform px-2 text-sm duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4 peer-focus:scale-95 peer-focus:px-2"
+        for="confirm-password">
+        Confirm Password
+      </label>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between space-x-3">
+    <div class="flex items-center gap-1">
+      <input id="accept-term" name="accept-term" type="checkbox" formControlName="accept" />
+      <label class="text-muted-foreground ml-2 block text-sm" for="accept-term"> I Accept the </label>
+      <app-button type="button" impact="none" shape="rounded" size="small" tone="primary"> Terms</app-button>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div>
+    <app-button type="submit" full impact="bold" shape="rounded" size="medium" tone="primary">Sign up</app-button>
+  </div>
+
+  <!-- Sign-up -->
+  <div class="text-muted-foreground flex items-center text-sm">
+    Already have an Account?
+    <app-button type="button" impact="none" routerLink="/auth/sign-in" shape="rounded" size="small" tone="primary">
+      Sign in
+    </app-button>
+  </div>
+</form>

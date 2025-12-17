@@ -1,0 +1,16 @@
+@layer base {
+  :root[data-theme='violet'] {
+    --primary: #6E56CF;
+  }
+
+  .dark[data-theme='violet'] {
+    --background: #060815;
+    --foreground: #F6F8FB;
+    --card: #0B0F1A;
+    --card-foreground: #F6F8FB;
+    --primary-foreground: #F6F8FB;
+    --muted: #232B3D;
+    --muted-foreground: #A1A8BF;
+    --border: #232B3D;
+  }
+}

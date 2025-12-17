@@ -1,0 +1,8 @@
+/* Toast container styles */
+.toast-container {
+  pointer-events: none;
+}
+
+.toast-container > * {
+  pointer-events: auto;
+}

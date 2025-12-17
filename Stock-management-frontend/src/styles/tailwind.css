@@ -1,0 +1,37 @@
+@import './fonts/_poppins.css';
+
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/aspect-ratio";
+@plugin "tailwind-scrollbar";
+
+/* Theme variables: fonts, colors, animations, shadows, dark mode */
+@import './themes/_theme-config.css';
+
+/** Base **/
+@import './base/_border-fix.css';
+
+/* Components */
+@import './components/_dropdowns.css';
+@import './components/_forms.css';
+
+/* Utilities */
+@import './utilities/_containers.css';
+@import './utilities/_animations.css';
+@import './utilities/_scrollbars.css';
+
+/* Themes */
+@import './themes/_default.css';
+@import './themes/_dark.css';
+@import './themes/_violet.css';
+@import './themes/_red.css';
+@import './themes/_blue.css';
+@import './themes/_orange.css';
+@import './themes/_yellow.css';
+@import './themes/_green.css';
+
+/* Charts */
+@import './charts/_apexchart.css';
+
